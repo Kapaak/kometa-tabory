@@ -145,6 +145,7 @@ export const SectionForm = ({
         price: courseInfo.price,
         firstName: formValues?.firstName,
         lastName: formValues?.lastName,
+        isResidential: isResidential === true,
       });
 
       setIsModalOpen(true);
