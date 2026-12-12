@@ -55,6 +55,13 @@ export const Label = styled.label`
   font-size: 1.3rem;
 `;
 
+export const ConsentContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.8rem;
+`;
+
 export const SubmitContainer = styled.div`
   display: flex;
   position: relative;

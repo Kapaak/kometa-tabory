@@ -57,6 +57,7 @@ export type FormValues = {
   phone: string;
   postCode: string;
   gdprConsent?: boolean;
+  personalDataConsent?: boolean;
   swimmingAbilities?: string;
   bedding?: string;
 };
@@ -71,6 +72,7 @@ export const SectionForm = ({
   const [isLoading, setIsLoading] = useState(false);
 
   const { data: generalDocument } = useGetDocumentByType('general');
+  const { data: gdprDocument } = useGetDocumentByType('gdpr');
 
   // An empty limit means there is no limit, 0 means the camp is closed
   const totalLimit = limits?.total;
@@ -169,7 +171,8 @@ export const SectionForm = ({
     reset,
   } = form;
 
-  const isConsentGiven = form.watch('gdprConsent');
+  const isConsentGiven =
+    form.watch('gdprConsent') && form.watch('personalDataConsent');
 
   const resetAll = () => {
     reset();
@@ -447,22 +450,40 @@ export const SectionForm = ({
         </S.Container>
 
         <S.SubmitContainer>
-          <ControlledCheckbox
-            name="gdprConsent"
-            label={
-              <S.Text>
-                Potvrzuji, že jsem se seznámil(a) s{' '}
-                <S.UnderlinedInput
-                  href={getSanityFileDownloadUrl(
-                    generalDocument?.file?.asset?.url
-                  )}
-                >
-                  podmínkami přijetí
-                </S.UnderlinedInput>{' '}
-                a že s nimi souhlasím.
-              </S.Text>
-            }
-          />
+          <S.ConsentContainer>
+            <ControlledCheckbox
+              name="gdprConsent"
+              label={
+                <S.Text>
+                  Potvrzuji, že jsem se seznámil(a) s{' '}
+                  <S.UnderlinedInput
+                    href={getSanityFileDownloadUrl(
+                      generalDocument?.file?.asset?.url
+                    )}
+                  >
+                    podmínkami přijetí
+                  </S.UnderlinedInput>{' '}
+                  a že s nimi souhlasím.
+                </S.Text>
+              }
+            />
+            <ControlledCheckbox
+              name="personalDataConsent"
+              label={
+                <S.Text>
+                  Souhlasím s{' '}
+                  <S.UnderlinedInput
+                    href={getSanityFileDownloadUrl(
+                      gdprDocument?.file?.asset?.url
+                    )}
+                  >
+                    GDPR
+                  </S.UnderlinedInput>
+                  .
+                </S.Text>
+              }
+            />
+          </S.ConsentContainer>
 
           <S.SubmitButton
             isLoading={isLoading}
